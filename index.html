@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseChain | Supply Tracking</title>
+    <meta
+      name="description"
+      content="Track shipments, predict delays, and monitor logistics activity in one dashboard."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="topbar" aria-label="Dashboard Header">
+      <div class="brand-block">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <p class="brand-kicker">PulseChain</p>
+          <h1>Supply Chain Tracking</h1>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <p id="clockLabel" aria-live="polite">Syncing time...</p>
+      </div>
+    </header>
+
+    <main class="dashboard" aria-label="Shipment Dashboard">
+      <aside class="panel panel-search" aria-label="Shipment Search">
+        <section>
+          <h2>Find Shipment</h2>
+          <p class="panel-subtitle">Search by shipment ID, route, or carrier.</p>
+
+          <form id="searchForm" class="search-form" role="search">
+            <label class="sr-only" for="searchInput">Shipment Lookup</label>
+            <input
+              id="searchInput"
+              name="searchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Try SHP-1004"
+              required
+            />
+            <button type="submit" id="searchButton">Search</button>
+          </form>
+
+          <div id="searchLoader" class="search-loader hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Looking up shipment...</p>
+          </div>
+        </section>
+
+        <section class="recent-wrap" aria-label="Recent Searches">
+          <div class="row-title">
+            <h3>Recent Searches</h3>
+            <button id="clearRecent" class="text-btn" type="button">Clear</button>
+          </div>
+          <div id="recentSearches" class="chip-list"></div>
+        </section>
+      </aside>
+
+      <section class="panel panel-main" aria-live="polite">
+        <article id="shipmentOverview" class="overview empty-state" aria-label="Shipment Overview">
+          <h2>No shipment selected</h2>
+          <p>Search for an active shipment to view timeline, status, and delay prediction.</p>
+        </article>
+
+        <article class="timeline-card" aria-label="Shipment Timeline">
+          <div class="row-title">
+            <h2>Shipment Timeline</h2>
+            <p id="timelineMeta" class="muted">Awaiting shipment selection</p>
+          </div>
+          <ol id="timelineList" class="timeline empty-state">
+            <li>
+              <p>Timeline will populate after a search.</p>
+            </li>
+          </ol>
+        </article>
+      </section>
+    </main>
+
+    <template id="timelineItemTemplate">
+      <li class="timeline-item">
+        <div class="event-dot" aria-hidden="true"></div>
+        <div>
+          <div class="timeline-item-head">
+            <p class="event-title"></p>
+            <time class="event-time"></time>
+          </div>
+          <p class="event-location muted"></p>
+        </div>
+      </li>
+    </template>
+
+    <script src="shipments-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
